@@ -1,0 +1,233 @@
+.site-header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid #e8e1d3;
+    background: var(--color-paper);
+}
+
+.site-header__inner {
+    display: flex;
+    min-height: 78px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.site-header__desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 36px;
+}
+
+.site-header__link,
+.site-header__mobile-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-header__link:hover,
+.site-header__mobile-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-header__trade-button {
+    display: none;
+    background: var(--color-forest);
+    color: white;
+}
+
+.site-header__trade-button:hover,
+.site-header__mobile-trade-button:hover {
+    background: #364b33;
+}
+
+.site-header__menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--color-forest);
+}
+
+.site-header__mobile-nav {
+    display: grid;
+    gap: 4px;
+    border-top: 1px solid #e8e1d3;
+    padding-bottom: 20px;
+}
+
+.site-header__mobile-trade-button {
+    justify-self: start;
+    background: var(--color-forest);
+    color: white;
+}
+
+.brand {
+    display: inline-flex;
+    min-height: 48px;
+    flex: 0 0 auto;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand__copy {
+    display: grid;
+}
+
+.brand__name {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+
+.brand__tagline {
+    margin-top: 6px;
+    color: var(--color-moss);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.34em;
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 24px;
+}
+
+.site-footer__copyright {
+    color: var(--color-moss);
+    font-size: 14px;
+}
+
+.modal {
+    width: min(92%, 540px);
+    max-height: 90dvh;
+    margin: auto;
+    overflow: auto;
+    border: 0;
+    border-radius: 8px;
+    padding: 0;
+    background: var(--color-paper);
+    color: var(--color-forest);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 25%);
+}
+
+.modal::backdrop {
+    background: rgb(22 35 23 / 70%);
+}
+
+.modal__content {
+    position: relative;
+    padding: 24px;
+}
+
+.modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-forest);
+}
+
+.modal__close:hover {
+    background: rgb(32 46 32 / 10%);
+}
+
+.inquiry__eyebrow {
+    margin-bottom: 8px;
+    color: #795521;
+}
+
+.inquiry__title {
+    margin: 0 32px 12px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.inquiry__intro {
+    margin-bottom: 20px;
+    color: var(--color-moss);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.inquiry__draft,
+.inquiry__form {
+    display: grid;
+    gap: 16px;
+}
+
+.inquiry__draft-text {
+    width: 100%;
+    min-height: 192px;
+    border: 1px solid #a6a393;
+    border-radius: 4px;
+    padding: 12px;
+    background: white;
+    color: var(--color-forest);
+    font-size: 14px;
+}
+
+.inquiry__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.inquiry__status {
+    font-size: 14px;
+}
+
+.inquiry__name-row {
+    display: grid;
+    gap: 16px;
+}
+
+.inquiry__submit {
+    justify-self: start;
+}
+
+@media (min-width: 640px) {
+    .modal__content {
+        padding: 32px;
+    }
+
+    .inquiry__name-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .site-header__desktop-nav {
+        display: flex;
+    }
+
+    .site-header__trade-button {
+        display: inline-flex;
+    }
+
+    .site-header__menu-toggle,
+    .site-header__mobile-nav {
+        display: none;
+    }
+}

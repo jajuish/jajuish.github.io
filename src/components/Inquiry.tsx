@@ -30,38 +30,35 @@ export function Inquiry({ product }: InquiryProps) {
 
     return (
         <>
-            <p className="eyebrow mb-2 text-[#795521]">Trade partnerships</p>
-            <h2 id="modal-title" className="mb-3 pr-8 font-display text-3xl">
+            <p className="eyebrow inquiry__eyebrow">Trade partnerships</p>
+            <h2 id="modal-title" className="inquiry__title">
                 Wholesale inquiry
             </h2>
-            <p className="mb-5 text-sm leading-relaxed text-moss">
+            <p className="inquiry__intro">
                 Prepare a draft to share with your supplier contact. Nothing is sent or stored by
                 this site.
             </p>
             {draft ? (
-                <div className="grid gap-4">
+                <div className="inquiry__draft">
                     <textarea
                         aria-label="Wholesale inquiry draft"
                         readOnly
                         value={draft}
-                        className="min-h-48 w-full rounded border border-[#a6a393] bg-white p-3 text-sm"
+                        className="inquiry__draft-text"
                     />
-                    <div className="flex flex-wrap gap-2">
-                        <button
-                            className="button bg-forest text-white hover:bg-[#364b33]"
-                            onClick={copyDraft}
-                        >
+                    <div className="inquiry__actions">
+                        <button className="button button--primary" onClick={copyDraft}>
                             Copy draft
                         </button>
                         <a
-                            className="button border border-forest hover:bg-forest/10"
+                            className="button button--outline"
                             href={`data:text/plain;charset=utf-8,${encodeURIComponent(draft)}`}
                             download="wholesale-inquiry.txt"
                         >
                             Download draft
                         </a>
                         <button
-                            className="button hover:bg-forest/10"
+                            className="button button--quiet"
                             onClick={() => {
                                 setDraft("");
                                 setStatus("");
@@ -70,13 +67,13 @@ export function Inquiry({ product }: InquiryProps) {
                             Start over
                         </button>
                     </div>
-                    <p className="text-sm" role="status">
+                    <p className="inquiry__status" role="status">
                         {status}
                     </p>
                 </div>
             ) : (
-                <form onSubmit={createDraft} className="grid gap-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
+                <form onSubmit={createDraft} className="inquiry__form">
+                    <div className="inquiry__name-row">
                         <label className="field">
                             Name
                             <input name="name" autoComplete="name" required />
@@ -100,14 +97,14 @@ export function Inquiry({ product }: InquiryProps) {
                         </select>
                     </label>
                     <label className="field">
-                        Order requirements <span className="sr-only">(optional)</span>
+                        Order requirements <span className="visually-hidden">(optional)</span>
                         <textarea
                             name="needs"
                             rows={3}
                             placeholder="Target market, volume, pack format…"
                         />
                     </label>
-                    <button className="button justify-self-start bg-forest text-white hover:bg-[#364b33]">
+                    <button className="button button--primary inquiry__submit">
                         Create inquiry draft <Icon name="arrow" />
                     </button>
                 </form>

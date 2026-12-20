@@ -5,7 +5,7 @@ type IconProps = {
     className?: string;
 };
 
-export function Icon({ name, className = "size-5" }: IconProps) {
+export function Icon({ name, className = "icon" }: IconProps) {
     return (
         <svg
             aria-hidden="true"

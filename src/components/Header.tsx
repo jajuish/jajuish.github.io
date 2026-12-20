@@ -15,24 +15,17 @@ export function Header({ onInquiry }: HeaderProps) {
     };
 
     return (
-        <header className="relative z-10 border-b border-[#e8e1d3] bg-paper">
-            <div className="wrap flex min-h-[78px] items-center justify-between gap-4">
+        <header className="site-header">
+            <div className="container site-header__inner">
                 <Brand />
-                <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
+                <nav aria-label="Main navigation" className="site-header__desktop-nav">
                     {links.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            className="inline-flex min-h-11 items-center text-sm font-semibold hover:underline hover:underline-offset-4"
-                        >
+                        <a key={link.href} href={link.href} className="site-header__link">
                             {link.label}
                         </a>
                     ))}
                 </nav>
-                <button
-                    onClick={openInquiry}
-                    className="button hidden bg-forest text-white hover:bg-[#364b33] md:inline-flex"
-                >
+                <button onClick={openInquiry} className="button site-header__trade-button">
                     Trade Inquiry <Icon name="arrow" />
                 </button>
                 <button
@@ -40,7 +33,7 @@ export function Header({ onInquiry }: HeaderProps) {
                     aria-label={menuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={menuOpen}
                     aria-controls="mobile-nav"
-                    className="grid size-11 place-items-center md:hidden"
+                    className="site-header__menu-toggle"
                 >
                     <Icon name={menuOpen ? "close" : "menu"} />
                 </button>
@@ -49,21 +42,21 @@ export function Header({ onInquiry }: HeaderProps) {
                 <nav
                     id="mobile-nav"
                     aria-label="Mobile navigation"
-                    className="wrap grid gap-1 border-t border-[#e8e1d3] pb-5 md:hidden"
+                    className="container site-header__mobile-nav"
                 >
                     {links.map((link) => (
                         <a
                             key={link.href}
                             href={link.href}
                             onClick={() => setMenuOpen(false)}
-                            className="flex min-h-11 items-center font-semibold"
+                            className="site-header__mobile-link"
                         >
                             {link.label}
                         </a>
                     ))}
                     <button
                         onClick={openInquiry}
-                        className="button justify-self-start bg-forest text-white"
+                        className="button site-header__mobile-trade-button"
                     >
                         Trade Inquiry <Icon name="arrow" />
                     </button>

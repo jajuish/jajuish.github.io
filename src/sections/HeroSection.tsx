@@ -22,11 +22,8 @@ export function HeroSection() {
     }, []);
 
     return (
-        <section
-            aria-labelledby="hero-title"
-            className="relative isolate flex min-h-[max(520px,calc(100svh-78px))] items-center bg-[#263c24] text-[#fffdf6]"
-        >
-            <div className="absolute inset-0 -z-20 overflow-hidden">
+        <section aria-labelledby="hero-title" className="hero">
+            <div className="hero__media">
                 {videoFailed ? (
                     <img
                         src="/images/rice-fields.png"
@@ -34,7 +31,7 @@ export function HeroSection() {
                         onError={(event) => {
                             event.currentTarget.hidden = true;
                         }}
-                        className="h-full w-full object-cover object-[65%_50%]"
+                        className="hero__fallback-image"
                     />
                 ) : (
                     <video
@@ -49,39 +46,30 @@ export function HeroSection() {
                         onPlay={() => setPlaying(true)}
                         onPause={() => setPlaying(false)}
                         onError={() => setVideoFailed(true)}
-                        className="h-full w-full object-cover object-center"
+                        className="hero__video"
                     />
                 )}
             </div>
-            <div className="absolute inset-0 -z-10 bg-[#101e11]/70 sm:bg-[linear-gradient(90deg,rgba(12,24,13,.89)_0%,rgba(15,28,15,.68)_47%,rgba(14,26,15,.1)_100%)] sm:bg-transparent" />
-            <div data-reveal-children className="wrap pt-16 pb-28 sm:py-24">
-                <div className="mb-5 flex items-center gap-3 text-ochre">
-                    <span className="w-8 border-t border-current" />
+            <div className="hero__overlay" />
+            <div data-reveal-children className="container hero__content">
+                <div className="hero__eyebrow-row">
+                    <span className="hero__eyebrow-rule" />
                     <p className="eyebrow">Authentic Indian food · Private label</p>
                 </div>
-                <h1
-                    id="hero-title"
-                    className="font-display text-[clamp(2.9rem,5.65vw,5.25rem)] leading-[1.03] font-medium tracking-[-.038em]"
-                >
+                <h1 id="hero-title" className="hero__title">
                     Made in India.
                     <br />
-                    <em className="font-normal text-[#f2ce8d]">Made for the world.</em>
+                    <em className="hero__title-accent">Made for the world.</em>
                 </h1>
-                <p className="mt-6 max-w-[545px] text-base leading-[1.65] text-[#fffaf0] sm:text-lg">
+                <p className="hero__description">
                     Traceable, clean-label Indian food for global retailers, distributors and
                     foodservice partners. Available frozen or shelf-stable, under your brand.
                 </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                    <a
-                        href="#products"
-                        className="button bg-ochre text-[#252719] hover:bg-[#f1cb88]"
-                    >
+                <div className="hero__actions">
+                    <a href="#products" className="button button--ochre">
                         Explore Our Products <Icon name="arrow" />
                     </a>
-                    <a
-                        href="#story"
-                        className="button border border-[#ede3cb] bg-[#192b19]/40 text-white hover:bg-[#192b19]"
-                    >
+                    <a href="#story" className="button button--hero-outline">
                         Our Story
                     </a>
                 </div>
@@ -96,15 +84,12 @@ export function HeroSection() {
                         if (video.paused) void video.play().catch(() => {});
                         else video.pause();
                     }}
-                    className="absolute right-6 bottom-9 grid size-11 place-items-center rounded-full border border-paper bg-[#152217] text-paper hover:bg-forest focus-visible:outline-ochre sm:right-10"
+                    className="hero__video-toggle"
                 >
                     <Icon name={playing ? "pause" : "play"} />
                 </button>
             )}
-            <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 -bottom-px h-10 bg-linear-to-b from-transparent to-[#661917]"
-            />
+            <div aria-hidden="true" className="hero__bottom-fade" />
         </section>
     );
 }

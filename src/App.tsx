@@ -27,7 +27,7 @@ export default function App() {
     }, []);
 
     return (
-        <div id="top" ref={pageRef}>
+        <div id="top" ref={pageRef} className="app-shell">
             <title>{brand} | Authentic Indian Food for Global Markets</title>
             <Header onInquiry={() => showInquiry()} />
             <main>
