@@ -1,62 +1,140 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-@import 'tailwindcss';
+﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
+@import "tailwindcss";
 
 @theme {
-  --font-sans: 'DM Sans', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
-  --color-paper: #faf7ef;
-  --color-forest: #202e20;
-  --color-ochre: #e1b66c;
-  --color-moss: #53604c;
+    --font-sans: "DM Sans", sans-serif;
+    --font-display: "Playfair Display", Georgia, serif;
+    --color-paper: #faf7ef;
+    --color-forest: #202e20;
+    --color-ochre: #e1b66c;
+    --color-moss: #53604c;
 }
 
 @layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  body { @apply bg-paper font-sans text-forest; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid #a47127; outline-offset: 4px; }
-  ::selection { background: #e1b66c; color: #202e20; }
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        @apply bg-paper font-sans text-forest;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid #a47127;
+        outline-offset: 4px;
+    }
+
+    ::selection {
+        background: #e1b66c;
+        color: #202e20;
+    }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-[72px]; }
-  .eyebrow { @apply text-sm font-bold uppercase tracking-[.21em]; }
-  .button { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-5 py-2.5 text-sm font-bold transition-colors motion-reduce:transition-none; }
-  .field { @apply grid gap-1.5 text-sm font-semibold; }
-  .field :is(input, select, textarea) { @apply w-full rounded border border-[#a6a393] bg-white px-3 py-2.5 font-normal; }
+    .wrap {
+        @apply mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-[72px];
+    }
+
+    .eyebrow {
+        @apply text-sm font-bold uppercase tracking-[.21em];
+    }
+
+    .button {
+        @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-[3px] px-5 py-2.5 text-sm font-bold transition-colors motion-reduce:transition-none;
+    }
+
+    .field {
+        @apply grid gap-1.5 text-sm font-semibold;
+    }
+
+    .field :is(input, select, textarea) {
+        @apply w-full rounded border border-[#a6a393] bg-white px-3 py-2.5 font-normal;
+    }
 }
 
 @keyframes slide-up {
-  from { translate: 0 18px; }
-  to { translate: 0 0; }
+    from {
+        translate: 0 18px;
+    }
+
+    to {
+        translate: 0 0;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .slide-up-in-view {
-    animation: slide-up 540ms cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) backwards;
-  }
+    .slide-up-in-view {
+        animation: slide-up 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+    }
 
-  [data-reveal-children] > :nth-child(2) { --reveal-delay: 55ms; }
-  [data-reveal-children] > :nth-child(3) { --reveal-delay: 110ms; }
-  [data-reveal-children] > :nth-child(n + 4) { --reveal-delay: 165ms; }
+    [data-reveal-children]> :nth-child(2) {
+        --reveal-delay: 55ms;
+    }
 
-  .slide-up-in-view:focus-within { animation: none; }
+    [data-reveal-children]> :nth-child(3) {
+        --reveal-delay: 110ms;
+    }
+
+    [data-reveal-children]> :nth-child(n + 4) {
+        --reveal-delay: 165ms;
+    }
+
+    .slide-up-in-view:focus-within {
+        animation: none;
+    }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .image-zoom img { transition: scale 500ms cubic-bezier(.22, 1, .36, 1); }
-  .image-zoom:hover img { scale: 1.055; }
+    .image-zoom img {
+        transition: scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .image-zoom:hover img {
+        scale: 1.055;
+    }
 }
 
 @keyframes portfolio-slide-in {
-  from { opacity: 0; translate: 0 10px; }
-  to { opacity: 1; translate: 0 0; }
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-title-enter { animation: portfolio-slide-in 360ms cubic-bezier(.22, 1, .36, 1) both; }
-  .portfolio-panel-enter { animation: portfolio-slide-in 420ms cubic-bezier(.22, 1, .36, 1) both; }
+    .portfolio-title-enter {
+        animation: portfolio-slide-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .portfolio-panel-enter {
+        animation: portfolio-slide-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes carousel-slide-enter {
+    from {
+        opacity: 0;
+        transform: translateX(calc(var(--slide-direction, 1) * 2rem));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-slide-enter {
+        animation: carousel-slide-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
 }
