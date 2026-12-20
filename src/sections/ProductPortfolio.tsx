@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { catalogue, products } from "../constants";
-import { GrainMark, Icon } from "../icons";
+import { Icon } from "../icons";
 
 type ProductPortfolioProps = {
     onInquiry: (product: string) => void;
@@ -133,7 +133,7 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                                 while (
                                     index + 1 < viewport.children.length &&
                                     (viewport.children[index + 1] as HTMLElement).offsetTop <=
-                                        center
+                                    center
                                 ) {
                                     index++;
                                 }
@@ -152,14 +152,9 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                                     className="min-h-full snap-start snap-always overflow-hidden focus-visible:outline-ochre focus-visible:-outline-offset-4"
                                 >
                                     <div className="image-zoom relative isolate flex min-h-[300px] items-end overflow-hidden px-2 pt-5 sm:min-h-[425px] sm:px-4 lg:min-h-[500px]">
-                                        <GrainMark className="absolute top-8 right-8 -z-20 h-24 w-20 text-ochre" />
                                         <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,black_4%,black_78%,transparent_98%),linear-gradient(to_right,transparent,black_2%,black_98%,transparent)] [mask-composite:intersect]">
                                             <img
-                                                src={
-                                                    item.visual === "rice"
-                                                        ? "/images/portfolio-rice-and-super-grains.jpg"
-                                                        : `/images/portfolio-${item.visual}.webp`
-                                                }
+                                                src={`/images/portfolio-${item.visual}.webp`}
                                                 alt={item.alt}
                                                 onError={(event) => {
                                                     event.currentTarget.hidden = true;

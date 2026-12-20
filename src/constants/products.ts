@@ -1,19 +1,5 @@
 export const products = [
     {
-        name: "Rice & Super Grains",
-        type: "FROZEN · IQF",
-        visual: "rice",
-        alt: "A dark ceramic platter of cooked rice and mixed grains",
-        detail: "Organic and natural frozen rice options, alongside quinoa blends and whole-grain medleys.",
-        examples: [
-            "Basmati and Jasmine Rice",
-            "Vegetable Biryani and Peas Pulao",
-            "Jeera Rice and Turmeric Basmati Rice",
-            "Quinoa & Brown Rice Blend",
-            "Seven Grain Whole Rice Medley",
-        ],
-    },
-    {
         name: "Frozen Indian Specialties",
         type: "FROZEN · IQF",
         visual: "specialties",
