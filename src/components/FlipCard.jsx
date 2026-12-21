@@ -31,6 +31,7 @@ export default function FlipCard({
     onFlipChange,
     axis = "y",
     flipOnClick = true,
+    flipOnHover = false,
     draggable = true,
     dragDistance = 0,
     tilt = true,
@@ -251,9 +252,12 @@ export default function FlipCard({
             onPointerCancel={(e) => release(e, true)}
             onLostPointerCapture={(e) => release(e, true)}
             onPointerEnter={(e) => {
+                if (flipOnHover && !disabled && e.pointerType !== "touch" && !shownRef.current)
+                    flip(false);
                 if (!reduce && !disabled && e.pointerType !== "touch") lift.set(hoverScale);
             }}
             onPointerLeave={() => {
+                if (flipOnHover && !disabled && shownRef.current) flip(false);
                 if (!grip.current) rest();
             }}
             onKeyDown={onKeyDown}

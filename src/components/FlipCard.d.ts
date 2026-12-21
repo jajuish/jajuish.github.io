@@ -8,6 +8,7 @@ export type FlipCardProps = {
     onFlipChange?: (flipped: boolean) => void;
     axis?: "x" | "y";
     flipOnClick?: boolean;
+    flipOnHover?: boolean;
     draggable?: boolean;
     dragDistance?: number;
     tilt?: boolean;

@@ -12,6 +12,8 @@ function PortfolioFlipCard({ card, index }: { card: ProductCard; index: number }
         <FlipCard
             className="product-carousel__flip-card"
             ariaLabel={`Flip card: ${card.title}`}
+            flipOnClick={false}
+            flipOnHover
             tilt={false}
             hoverScale={1.05}
             draggable={false}
