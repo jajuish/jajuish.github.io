@@ -113,9 +113,13 @@ export default function JellyRadio({
         group.style.setProperty('--jr-pad-x', `${Math.ceil((maxW * swell * 1.3) / 2 + barge) + 2}px`);
         group.style.setProperty('--jr-pad-y', `${Math.ceil((chipH * swell) / 2) + 2}px`);
         if (row) {
-            const rowWidth = widths.current.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, list.length - 1);
-            const activeCenter = widths.current.slice(0, at).reduce((sum, width) => sum + width + gap, 0) + (widths.current[at] ?? 0) / 2;
-            row.style.transform = `translateX(${rowWidth / 2 - activeCenter}px)`;
+            if (window.matchMedia('(max-width: 520px)').matches) {
+                row.style.transform = 'translateX(0)';
+            } else {
+                const rowWidth = widths.current.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, list.length - 1);
+                const activeCenter = widths.current.slice(0, at).reduce((sum, width) => sum + width + gap, 0) + (widths.current[at] ?? 0) / 2;
+                row.style.transform = `translateX(${rowWidth / 2 - activeCenter}px)`;
+            }
         }
     };
     useLayoutEffect(() => {
