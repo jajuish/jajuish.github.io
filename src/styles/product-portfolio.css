@@ -47,6 +47,18 @@
     gap: 12px;
 }
 
+.product-carousel__range-selector {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.product-carousel__range-selector .jelly-radio__skin {
+    min-width: 190px;
+}
+
 .product-carousel__slide {
     display: block;
     width: 100%;
@@ -508,6 +520,26 @@
 }
 
 @media (max-width: 520px) {
+    .product-carousel__range-selector {
+        width: 100%;
+        padding-inline: 4px;
+    }
+
+    .product-carousel__range-selector .jelly-radio__chip {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    .product-carousel__range-selector .jelly-radio__skin {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 44px;
+        padding: 7px 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
     .product-carousel__card-grid {
         grid-template-columns: minmax(0, 1fr);
     }
