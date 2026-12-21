@@ -1,0 +1,31 @@
+@keyframes slide-up {
+    from {
+        translate: 0 18px;
+    }
+
+    to {
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .slide-up-in-view {
+        animation: slide-up 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+    }
+
+    [data-reveal-children] > :nth-child(2) {
+        --reveal-delay: 55ms;
+    }
+
+    [data-reveal-children] > :nth-child(3) {
+        --reveal-delay: 110ms;
+    }
+
+    [data-reveal-children] > :nth-child(n + 4) {
+        --reveal-delay: 165ms;
+    }
+
+    .slide-up-in-view:focus-within {
+        animation: none;
+    }
+}

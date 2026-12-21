@@ -1,0 +1,160 @@
+.wholesale-section {
+    background: #f7efe2;
+}
+
+.wholesale-section__content {
+    padding-block: 64px;
+}
+
+.wholesale-section__intro {
+    text-align: center;
+}
+
+.wholesale-section__eyebrow {
+    margin-bottom: 16px;
+    color: #795521;
+}
+
+.wholesale-section__title {
+    color: #661917;
+    font-size: 36px;
+}
+
+.wholesale-section__title em {
+    font-weight: 400;
+}
+
+.wholesale-section__desktop-break {
+    display: none;
+}
+
+.wholesale-section__description {
+    max-width: 672px;
+    margin: 20px auto 0;
+    color: var(--color-moss);
+    line-height: 1.65;
+}
+
+.capability-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.capability-card {
+    border: 1px solid #dfcdb7;
+    border-top: 3px solid #661917;
+    border-radius: 12px;
+    padding: 24px;
+    background: #fffaf0;
+    box-shadow: 0 8px 24px rgb(102 25 23 / 5%);
+}
+
+.capability-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.capability-card__icon {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border-radius: 50%;
+    background: #661917;
+    color: var(--color-ochre);
+}
+
+.capability-card__number {
+    color: #795521;
+    font-size: 30px;
+}
+
+.capability-card__title {
+    color: #661917;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.capability-card__description {
+    margin-top: 12px;
+    color: var(--color-moss);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wholesale-section__certifications {
+    margin-top: 32px;
+    border-left: 2px solid #a47127;
+    padding-left: 16px;
+    color: var(--color-moss);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.trade-cta {
+    background: var(--color-forest);
+    color: var(--color-paper);
+}
+
+.trade-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-block: 56px;
+}
+
+.trade-cta__eyebrow {
+    margin-bottom: 12px;
+    color: var(--color-ochre);
+}
+
+.trade-cta__title {
+    font-size: 36px;
+}
+
+.trade-cta__description {
+    max-width: 576px;
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+@media (min-width: 640px) {
+    .wholesale-section__title {
+        font-size: 60px;
+    }
+
+    .wholesale-section__desktop-break {
+        display: initial;
+    }
+}
+
+@media (min-width: 768px) {
+    .capability-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .wholesale-section__content {
+        padding-block: 96px;
+    }
+
+    .capability-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 48px;
+    }
+
+    .trade-cta__inner {
+        padding-block: 64px;
+    }
+
+    .trade-cta__title {
+        font-size: 48px;
+    }
+}

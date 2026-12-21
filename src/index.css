@@ -1,4 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
 @import "./styles/base.css";
-@import "./components/components.css";
-@import "./sections/sections.css";
+@import "./components/header.css";
+@import "./components/brand.css";
+@import "./components/footer.css";
+@import "./components/modal.css";
+@import "./components/inquiry.css";
+@import "./sections/hero.css";
+@import "./sections/story.css";
+@import "./sections/product-portfolio.css";
+@import "./sections/wholesale.css";
+@import "./sections/reveal.css";

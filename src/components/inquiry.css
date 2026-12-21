@@ -1,0 +1,60 @@
+.inquiry__eyebrow {
+    margin-bottom: 8px;
+    color: #795521;
+}
+
+.inquiry__title {
+    margin: 0 32px 12px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.inquiry__intro {
+    margin-bottom: 20px;
+    color: var(--color-moss);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.inquiry__draft,
+.inquiry__form {
+    display: grid;
+    gap: 16px;
+}
+
+.inquiry__draft-text {
+    width: 100%;
+    min-height: 192px;
+    border: 1px solid #a6a393;
+    border-radius: 4px;
+    padding: 12px;
+    background: white;
+    color: var(--color-forest);
+    font-size: 14px;
+}
+
+.inquiry__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.inquiry__status {
+    font-size: 14px;
+}
+
+.inquiry__name-row {
+    display: grid;
+    gap: 16px;
+}
+
+.inquiry__submit {
+    justify-self: start;
+}
+
+@media (min-width: 640px) {
+    .inquiry__name-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
