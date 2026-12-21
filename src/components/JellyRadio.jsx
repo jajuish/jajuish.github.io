@@ -53,6 +53,7 @@ export default function JellyRadio({
     const tabStop = list[at]?.disabled ? list.findIndex(it => !it.disabled) : at;
     const reduce = useReducedMotion();
     const groupRef = useRef(null);
+    const rowRef = useRef(null);
     const chipRefs = useRef([]);
     const widths = useRef([]);
     const mvs = useRef([]);
@@ -104,12 +105,18 @@ export default function JellyRadio({
 
     const measure = () => {
         const group = groupRef.current;
+        const row = rowRef.current;
         if (!group) return;
         widths.current = chipRefs.current.map(el => el?.offsetWidth ?? 0);
         const chipH = chipRefs.current[0]?.offsetHeight ?? 0;
         const maxW = Math.max(0, ...widths.current);
         group.style.setProperty('--jr-pad-x', `${Math.ceil((maxW * swell * 1.3) / 2 + barge) + 2}px`);
         group.style.setProperty('--jr-pad-y', `${Math.ceil((chipH * swell) / 2) + 2}px`);
+        if (row) {
+            const rowWidth = widths.current.reduce((sum, width) => sum + width, 0) + gap * Math.max(0, list.length - 1);
+            const activeCenter = widths.current.slice(0, at).reduce((sum, width) => sum + width + gap, 0) + (widths.current[at] ?? 0) / 2;
+            row.style.transform = `translateX(${rowWidth / 2 - activeCenter}px)`;
+        }
     };
     useLayoutEffect(() => {
         const settle = () => {
@@ -127,6 +134,10 @@ export default function JellyRadio({
         if (applied.current === at) return;
         applied.current = at;
         apply(at, true);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [at]);
+    useLayoutEffect(() => {
+        measure();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [at]);
     useEffect(
@@ -188,6 +199,7 @@ export default function JellyRadio({
                 '--jr-px': `${px}px`
             }}
         >
+            <div ref={rowRef} className="jelly-radio__row">
             {list.map((it, i) => (
                 <Chip
                     key={it.value}
@@ -211,6 +223,7 @@ export default function JellyRadio({
                     </span>
                 </Chip>
             ))}
+            </div>
         </div>
     );
 }
