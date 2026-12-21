@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { catalogue, products } from "../constants";
+import { FlipCard } from "../components";
 import { Icon } from "../icons";
 
 type ProductPortfolioProps = {
@@ -18,6 +19,39 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
         if (nextIndex < 0 || nextIndex >= products.length) return;
         setDirection(nextDirection);
         setActive(nextIndex);
+    }
+
+    function renderCard(card: (typeof product.cards)[number], index: number) {
+        const number = String(index + 1).padStart(2, "0");
+
+        return (
+            <FlipCard
+                key={card.title}
+                className="product-carousel__flip-card"
+                ariaLabel={`Flip card: ${card.title}`}
+                tilt={false}
+                hoverScale={1.05}
+                width={index < 3 ? 420 : 320}
+                height={index < 3 ? 220 : 180}
+                radius={12}
+                background="#faf7ef"
+                color="#661917"
+                front={
+                    <div className="product-carousel__card-face">
+                        <span className="product-carousel__card-index">{number}</span>
+                        <h3>{card.title}</h3>
+                        <span className="product-carousel__card-hint">Click to turn</span>
+                    </div>
+                }
+                back={
+                    <div className="product-carousel__card-face product-carousel__card-face--back">
+                        <span className="product-carousel__card-index">{number}</span>
+                        <h3>{card.title}</h3>
+                        <p>{card.detail}</p>
+                    </div>
+                }
+            />
+        );
     }
 
     return (
@@ -77,8 +111,17 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                         </div> */}
 
                         <div className="product-carousel__details">
+                            <div className="product-carousel__card-grid">
+                                <div className="product-carousel__card-row product-carousel__card-row--three">
+                                    {product.cards.slice(0, 3).map(renderCard)}
+                                </div>
+                                <div className="product-carousel__card-row product-carousel__card-row--four">
+                                    {product.cards
+                                        .slice(3)
+                                        .map((card, index) => renderCard(card, index + 3))}
+                                </div>
+                            </div>
                             <div className="product-carousel__summary">
-                                <p className="product-carousel__detail">{product.detail}</p>
                                 <button
                                     type="button"
                                     className="product-carousel__inquiry-link"
