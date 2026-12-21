@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { catalogue, products } from "../constants";
 import { FlipCard } from "../components";
+import JellyRadio from "../components/JellyRadio";
 import { Icon } from "../icons";
 
 type ProductCard = (typeof products)[number]["cards"][number];
@@ -86,6 +87,24 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                     </p>
                 </div>
 
+                <JellyRadio
+                    className="product-carousel__range-selector"
+                    items={["Frozen (IQF technology)", "Shelf Stable (Retort technology)"]}
+                    value={active === 0 ? "Frozen (IQF technology)" : "Shelf Stable (Retort technology)"}
+                    onChange={(_, index) => {
+                        setDirection(index > active ? 1 : -1);
+                        setActive(index);
+                    }}
+                    ariaLabel="Product range"
+                    chipColor="#1c1c1e"
+                    activeColor="#f5f5f5"
+                    textColor="#f5f5f5"
+                    activeTextColor="#18181b"
+                    size="lg"
+                    gap={8}
+                    radius={18}
+                />
+
                 <div
                     aria-roledescription="carousel"
                     aria-label="Product ranges"
@@ -112,14 +131,6 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                         style={{ "--slide-direction": direction } as CSSProperties}
                     >
                         <div className="product-carousel__details">
-                            <div className="product-carousel__range-heading">
-                                <Icon name={active === 0 ? "snowflake" : "coffee"} />
-                                <h3>
-                                    {active === 0
-                                        ? "Frozen (IQF technology)"
-                                        : "Shelf Stable (Retort technology)"}
-                                </h3>
-                            </div>
                             <div className="product-carousel__card-grid">
                                 <div className="product-carousel__card-row product-carousel__card-row--three">
                                     {product.cards.slice(0, 3).map((card, index) => (
