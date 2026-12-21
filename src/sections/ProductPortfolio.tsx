@@ -3,6 +3,54 @@ import { catalogue, products } from "../constants";
 import { FlipCard } from "../components";
 import { Icon } from "../icons";
 
+type ProductCard = (typeof products)[number]["cards"][number];
+
+function PortfolioFlipCard({ card, index }: { card: ProductCard; index: number }) {
+    const number = String(index + 1).padStart(2, "0");
+
+    return (
+        <FlipCard
+            className="product-carousel__flip-card"
+            ariaLabel={`Flip card: ${card.title}`}
+            tilt={false}
+            hoverScale={1.05}
+            draggable={false}
+            width={index < 3 ? 420 : 320}
+            height={index < 3 ? 220 : 180}
+            radius={12}
+            background="#faf7ef"
+            color="#661917"
+            front={
+                <div
+                    className="product-carousel__card-face product-carousel__card-face--front"
+                    style={{
+                        backgroundImage: `linear-gradient(180deg, rgb(40 17 12 / 4%), rgb(40 17 12 / 12%) 45%, rgb(40 17 12 / 82%)), url("${card.image}")`,
+                    }}
+                >
+                    <span className="product-carousel__card-index">{number}</span>
+                    <Icon name="pointer" className="product-carousel__card-pointer" />
+                    <h3>{card.title}</h3>
+                </div>
+            }
+            back={
+                <div className="product-carousel__card-face product-carousel__card-face--back">
+                    <h3>{card.title}</h3>
+                    <ul
+                        className="product-carousel__card-items"
+                        style={{
+                            "--item-rows": Math.ceil(card.items.length / 2),
+                        } as CSSProperties}
+                    >
+                        {card.items.map((item) => (
+                            <li key={item}>{item}</li>
+                        ))}
+                    </ul>
+                </div>
+            }
+        />
+    );
+}
+
 type ProductPortfolioProps = {
     onInquiry: (product: string) => void;
 };
@@ -19,48 +67,6 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
         if (nextIndex < 0 || nextIndex >= products.length) return;
         setDirection(nextDirection);
         setActive(nextIndex);
-    }
-
-    function renderCard(card: (typeof product.cards)[number], index: number) {
-        const number = String(index + 1).padStart(2, "0");
-
-        return (
-            <FlipCard
-                key={card.title}
-                className="product-carousel__flip-card"
-                ariaLabel={`Flip card: ${card.title}`}
-                tilt={false}
-                hoverScale={1.05}
-                draggable={false}
-                width={index < 3 ? 420 : 320}
-                height={index < 3 ? 220 : 180}
-                radius={12}
-                background="#faf7ef"
-                color="#661917"
-                front={
-                    <div
-                        className="product-carousel__card-face product-carousel__card-face--front"
-                        style={{
-                            backgroundImage: `linear-gradient(180deg, rgb(40 17 12 / 4%), rgb(40 17 12 / 12%) 45%, rgb(40 17 12 / 82%)), url("${card.image}")`,
-                        }}
-                    >
-                        <span className="product-carousel__card-index">{number}</span>
-                        <Icon name="pointer" className="product-carousel__card-pointer" />
-                        <h3>{card.title}</h3>
-                    </div>
-                }
-                back={
-                    <div className="product-carousel__card-face product-carousel__card-face--back">
-                        <h3>{card.title}</h3>
-                        <ul className="product-carousel__card-items">
-                            {card.items.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
-                    </div>
-                }
-            />
-        );
     }
 
     return (
@@ -103,36 +109,33 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                         className="product-carousel__slide portfolio-slide-enter"
                         style={{ "--slide-direction": direction } as CSSProperties}
                     >
-                        {/* <div className="product-carousel__image image-zoom">
-                            <div className="product-carousel__image-mask">
-                                <img
-                                    src={`/images/portfolio-${product.visual}.webp`}
-                                    alt={product.alt}
-                                    onError={(event) => {
-                                        event.currentTarget.hidden = true;
-                                    }}
-                                    className="product-carousel__photo"
-                                />
-                            </div>
-                            <div className="product-carousel__image-caption">
-                                <span className="product-carousel__badge">{product.type}</span>
-                                <h3 className="product-carousel__slide-title">{product.name}</h3>
-                            </div>
-                        </div> */}
-
                         <div className="product-carousel__details">
                             <div className="product-carousel__range-heading">
                                 <Icon name={active === 0 ? "snowflake" : "coffee"} />
-                                <h3>{active === 0 ? "Frozen (IQF technology)" : "Shelf Stable (Retort technology)"}</h3>
+                                <h3>
+                                    {active === 0
+                                        ? "Frozen (IQF technology)"
+                                        : "Shelf Stable (Retort technology)"}
+                                </h3>
                             </div>
                             <div className="product-carousel__card-grid">
                                 <div className="product-carousel__card-row product-carousel__card-row--three">
-                                    {product.cards.slice(0, 3).map(renderCard)}
+                                    {product.cards.slice(0, 3).map((card, index) => (
+                                        <PortfolioFlipCard
+                                            key={card.title}
+                                            card={card}
+                                            index={index}
+                                        />
+                                    ))}
                                 </div>
                                 <div className="product-carousel__card-row product-carousel__card-row--four">
-                                    {product.cards
-                                        .slice(3)
-                                        .map((card, index) => renderCard(card, index + 3))}
+                                    {product.cards.slice(3).map((card, index) => (
+                                        <PortfolioFlipCard
+                                            key={card.title}
+                                            card={card}
+                                            index={index + 3}
+                                        />
+                                    ))}
                                 </div>
                             </div>
                             <div className="product-carousel__summary">

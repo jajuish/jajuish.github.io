@@ -147,6 +147,7 @@ export default function FlipCard({
             moved: false,
             slop: e.pointerType === "touch" ? SLOP.coarse : SLOP.fine,
             hist: [],
+            selection: window.getSelection()?.toString() ?? "",
         };
         if (!reduce) lift.set(0.985);
     };
@@ -197,7 +198,9 @@ export default function FlipCard({
         if (e.pointerType === "touch" || !rootRef.current?.matches(":hover")) rest();
         else if (!reduce) lift.set(hoverScale);
         if (!g.moved) {
-            if (!cancelled && flipOnClick) flip(false);
+            const selectedText = window.getSelection()?.toString().trim();
+            const selectionChanged = Boolean(selectedText && selectedText !== g.selection.trim());
+            if (!cancelled && flipOnClick && !selectionChanged) flip(false);
             else settle(target.current, 0, false);
             return;
         }

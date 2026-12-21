@@ -131,13 +131,13 @@
 }
 
 .product-carousel__range-heading .icon {
-    width: 19px;
-    height: 19px;
+    width: 25px;
+    height: 25px;
     color: var(--color-ochre);
 }
 
 .product-carousel__range-heading h3 {
-    font-size: clamp(15px, 1.35vw, 18px);
+    font-size: clamp(18px, 1.8vw, 23px);
     font-weight: 600;
     letter-spacing: 0.02em;
 }
@@ -175,7 +175,7 @@
 .product-carousel__card-face h3 {
     max-width: 15ch;
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(22px, 2.4vw, 36px);
+    font-size: clamp(20px, 2.2vw, 32px);
     font-weight: 500;
     line-height: 1.1;
 }
@@ -190,6 +190,13 @@
 
 .product-carousel__card-face--front h3 {
     max-width: 14ch;
+    text-shadow:
+        0 2px 3px rgb(25 8 7 / 95%),
+        0 5px 14px rgb(40 17 12 / 92%),
+        0 0 24px rgb(40 17 12 / 55%);
+}
+
+.product-carousel__card-face--front .product-carousel__card-index {
     text-shadow:
         0 2px 3px rgb(25 8 7 / 95%),
         0 5px 14px rgb(40 17 12 / 92%),
@@ -218,8 +225,10 @@
 
 .product-carousel__card-face--back h3 {
     flex: 0 0 auto;
+    max-width: none;
     margin-bottom: 5px;
-    font-size: clamp(12px, 1.1vw, 16px);
+    font-size: clamp(10px, 1.55vw, 14px);
+    white-space: nowrap;
 }
 
 .product-carousel__card-items {
@@ -227,6 +236,8 @@
     min-height: 0;
     flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(var(--item-rows), min-content);
+    grid-auto-flow: column;
     align-content: start;
     gap: 3px 14px;
     overflow-y: auto;
@@ -234,6 +245,10 @@
     list-style: disc;
     font-size: clamp(10px, 0.85vw, 12px);
     line-height: 1.15;
+}
+
+.product-carousel__card-items li {
+    margin-bottom: 3px;
 }
 
 .product-carousel__card-items li::marker {
@@ -474,7 +489,7 @@
     .product-carousel__card-face--front h3 {
         max-width: 16ch;
         margin-inline: auto;
-        font-size: clamp(24px, 4vw, 34px);
+        font-size: clamp(22px, 3.8vw, 32px);
         text-align: center;
     }
 

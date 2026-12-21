@@ -69,6 +69,8 @@
     color: var(--fc-ink);
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 .flip-card__face::after {
