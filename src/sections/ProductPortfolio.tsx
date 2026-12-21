@@ -38,12 +38,7 @@ function PortfolioFlipCard({ card, index }: { card: ProductCard; index: number }
             back={
                 <div className="product-carousel__card-face product-carousel__card-face--back">
                     <h3>{card.title}</h3>
-                    <ul
-                        className="product-carousel__card-items"
-                        style={{
-                            "--item-rows": Math.ceil(card.items.length / 2),
-                        } as CSSProperties}
-                    >
+                    <ul className="product-carousel__card-items">
                         {card.items.map((item) => (
                             <li key={item}>{item}</li>
                         ))}
@@ -121,17 +116,6 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                     aria-label="Product ranges"
                     className="product-carousel"
                 >
-                    <button
-                        type="button"
-                        aria-label="Previous product range"
-                        onClick={() => move(-1)}
-                        className="product-carousel__arrow"
-                        aria-hidden={!canGoPrevious}
-                        tabIndex={canGoPrevious ? 0 : -1}
-                        disabled={!canGoPrevious}
-                    >
-                        <Icon name="arrow" className="icon icon--previous" />
-                    </button>
                     <article
                         key={active}
                         role="group"
@@ -173,17 +157,6 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                             </div>
                         </div>
                     </article>
-                    <button
-                        type="button"
-                        aria-label="Next product range"
-                        onClick={() => move(1)}
-                        className="product-carousel__arrow"
-                        aria-hidden={!canGoNext}
-                        tabIndex={canGoNext ? 0 : -1}
-                        disabled={!canGoNext}
-                    >
-                        <Icon name="arrow" className="icon" />
-                    </button>
                 </div>
 
                 <div data-reveal className="portfolio-section__catalogue">
