@@ -99,6 +99,7 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                         role="group"
                         aria-roledescription="slide"
                         aria-label={`${active + 1} of ${products.length}: ${product.name}`}
+                        data-slide-direction={direction === 1 ? "next" : "previous"}
                         className="product-carousel__slide portfolio-slide-enter"
                         style={{ "--slide-direction": direction } as CSSProperties}
                     >
@@ -120,6 +121,10 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                         </div> */}
 
                         <div className="product-carousel__details">
+                            <div className="product-carousel__range-heading">
+                                <Icon name={active === 0 ? "snowflake" : "coffee"} />
+                                <h3>{active === 0 ? "Frozen (IQF technology)" : "Shelf Stable (Retort technology)"}</h3>
+                            </div>
                             <div className="product-carousel__card-grid">
                                 <div className="product-carousel__card-row product-carousel__card-row--three">
                                     {product.cards.slice(0, 3).map(renderCard)}

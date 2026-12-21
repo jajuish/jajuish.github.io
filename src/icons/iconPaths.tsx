@@ -21,6 +21,12 @@ export const iconPaths = {
     pointer: (
         <path d="M8 12V5a2 2 0 0 1 4 0v5-1a2 2 0 0 1 4 0v1-1a2 2 0 0 1 4 0v2-1a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L6.2 15a2 2 0 0 1 3-2.6L11 14" />
     ),
+    snowflake: (
+        <path d="M12 3v18m-7.8-13.5 15.6 9M4.2 16.5l15.6-9M8.5 5.1 12 7l3.5-1.9m-7 13.8L12 17l3.5 1.9M4.8 9.1 8.3 11m7.4 2 3.5 1.9m-14.4 0L8.3 13m7.4-2 3.5-1.9" />
+    ),
+    coffee: (
+        <path d="M5 10h12v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-7Zm12 2h1.5a2.5 2.5 0 0 1 0 5H17M8 7c0-1 .8-1.2.8-2.2S8 3.5 8 3m4 4c0-1 .8-1.2.8-2.2S12 3.5 12 3m4 4c0-1 .8-1.2.8-2.2S16 3.5 16 3" />
+    ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof iconPaths;
