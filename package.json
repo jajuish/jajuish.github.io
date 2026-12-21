@@ -10,6 +10,7 @@
         "format": "oxfmt"
     },
     "dependencies": {
+        "motion": "^15.0.3",
         "prettier": "^3.10.3",
         "react": "^19.0.0",
         "react-dom": "^19.0.0"
