@@ -38,17 +38,25 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                 background="#faf7ef"
                 color="#661917"
                 front={
-                    <div className="product-carousel__card-face">
+                    <div
+                        className="product-carousel__card-face product-carousel__card-face--front"
+                        style={{
+                            backgroundImage: `linear-gradient(180deg, rgb(40 17 12 / 4%), rgb(40 17 12 / 12%) 45%, rgb(40 17 12 / 82%)), url("${card.image}")`,
+                        }}
+                    >
                         <span className="product-carousel__card-index">{number}</span>
+                        <Icon name="pointer" className="product-carousel__card-pointer" />
                         <h3>{card.title}</h3>
-                        <span className="product-carousel__card-hint">Click to turn</span>
                     </div>
                 }
                 back={
                     <div className="product-carousel__card-face product-carousel__card-face--back">
-                        <span className="product-carousel__card-index">{number}</span>
                         <h3>{card.title}</h3>
-                        <p>{card.detail}</p>
+                        <ul className="product-carousel__card-items">
+                            {card.items.map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </ul>
                     </div>
                 }
             />

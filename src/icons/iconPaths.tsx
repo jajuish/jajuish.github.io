@@ -18,6 +18,9 @@ export const iconPaths = {
     ),
     play: <path d="m8 5 12 7-12 7V5Z" />,
     pause: <path d="M9 5v14m6-14v14" />,
+    pointer: (
+        <path d="M8 12V5a2 2 0 0 1 4 0v5-1a2 2 0 0 1 4 0v1-1a2 2 0 0 1 4 0v2-1a2 2 0 0 1 4 0v5a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.8-2.4L6.2 15a2 2 0 0 1 3-2.6L11 14" />
+    ),
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof iconPaths;
