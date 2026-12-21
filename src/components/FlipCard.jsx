@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import {
     animate,
@@ -10,8 +8,6 @@ import {
     useSpring,
     useTransform,
 } from "motion/react";
-
-import "./flip-card.css";
 
 const SLOP = { fine: 4, coarse: 8 };
 const TILT_SPRING = { stiffness: 240, damping: 24, mass: 0.6 };
@@ -138,7 +134,7 @@ export default function FlipCard({
         if (disabled || e.button !== 0 || grip.current) return;
         try {
             e.currentTarget.setPointerCapture(e.pointerId);
-        } catch {}
+        } catch { }
         spin.current?.stop();
         grip.current = {
             id: e.pointerId,
@@ -194,7 +190,7 @@ export default function FlipCard({
         try {
             if (e.currentTarget.hasPointerCapture(e.pointerId))
                 e.currentTarget.releasePointerCapture(e.pointerId);
-        } catch {}
+        } catch { }
         setDragging(false);
         if (e.pointerType === "touch" || !rootRef.current?.matches(":hover")) rest();
         else if (!reduce) lift.set(hoverScale);

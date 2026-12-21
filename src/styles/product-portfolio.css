@@ -49,7 +49,7 @@
 
 .product-carousel__range-selector {
     display: flex;
-    width: max-content;
+    width: 100%;
     max-width: 100%;
     justify-content: center;
     margin: 0 auto 16px;
@@ -57,6 +57,32 @@
 
 .product-carousel__range-selector .jelly-radio__skin {
     min-width: 190px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.product-carousel__range-selector .jelly-radio__chip[data-on='false'] .jelly-radio__skin {
+    color: #a88f89;
+}
+
+.product-carousel__range-selector .jelly-radio__chip[data-on='true'] .jelly-radio__skin {
+    background: transparent;
+}
+
+.product-carousel__range-selector .jelly-radio__skin::before {
+    content: none;
+}
+
+.product-carousel__range-selector .jelly-radio__icon .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--color-ochre);
+}
+
+.product-carousel__range-selector .jelly-radio__chip[data-on='false'] .jelly-radio__icon .icon {
+    color: #a98a50;
 }
 
 .product-carousel__slide {

@@ -89,17 +89,28 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
 
                 <JellyRadio
                     className="product-carousel__range-selector"
-                    items={["Frozen (IQF technology)", "Shelf Stable (Retort technology)"]}
-                    value={active === 0 ? "Frozen (IQF technology)" : "Shelf Stable (Retort technology)"}
+                    items={[
+                        {
+                            value: "frozen",
+                            label: "Frozen (IQF technology)",
+                            icon: <Icon name="snowflake" />,
+                        },
+                        {
+                            value: "shelf-stable",
+                            label: "Shelf Stable (Retort technology)",
+                            icon: <Icon name="coffee" />,
+                        },
+                    ]}
+                    value={active === 0 ? "frozen" : "shelf-stable"}
                     onChange={(_, index) => {
                         setDirection(index > active ? 1 : -1);
                         setActive(index);
                     }}
                     ariaLabel="Product range"
-                    chipColor="#1c1c1e"
-                    activeColor="#f5f5f5"
-                    textColor="#f5f5f5"
-                    activeTextColor="#18181b"
+                    chipColor="transparent"
+                    activeColor="transparent"
+                    textColor="var(--color-moss)"
+                    activeTextColor="var(--color-paper)"
                     size="lg"
                     gap={8}
                     radius={18}
