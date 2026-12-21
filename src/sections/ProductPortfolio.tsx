@@ -31,6 +31,7 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                 ariaLabel={`Flip card: ${card.title}`}
                 tilt={false}
                 hoverScale={1.05}
+                draggable={false}
                 width={index < 3 ? 420 : 320}
                 height={index < 3 ? 220 : 180}
                 radius={12}
