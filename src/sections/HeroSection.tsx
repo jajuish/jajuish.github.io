@@ -13,7 +13,7 @@ export function HeroSection() {
         const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
         const sync = () => {
             if (preference.matches) video.pause();
-            else void video.play().catch(() => {});
+            else void video.play().catch(() => { });
         };
 
         sync();
@@ -42,7 +42,7 @@ export function HeroSection() {
                         playsInline
                         preload="metadata"
                         poster="/images/rice-fields.png"
-                        src="/videos/rice-fields-loop.mp4?v=stable"
+                        src="/videos/banner-video.mp4?v=stable"
                         onPlay={() => setPlaying(true)}
                         onPause={() => setPlaying(false)}
                         onError={() => setVideoFailed(true)}
@@ -81,7 +81,7 @@ export function HeroSection() {
                     onClick={() => {
                         const video = heroVideo.current;
                         if (!video) return;
-                        if (video.paused) void video.play().catch(() => {});
+                        if (video.paused) void video.play().catch(() => { });
                         else video.pause();
                     }}
                     className="hero__video-toggle"

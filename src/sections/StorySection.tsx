@@ -2,21 +2,6 @@ export function StorySection() {
     return (
         <section id="story" className="story-section">
             <div className="container story-section__layout">
-                <figure data-reveal className="story-section__portrait">
-                    <div className="story-section__image image-zoom">
-                        <img
-                            src="/images/ajay-katyal.jpg"
-                            alt="Ajay Katyal"
-                            onError={(event) => {
-                                event.currentTarget.hidden = true;
-                            }}
-                            className="story-section__portrait-image"
-                        />
-                    </div>
-                    <figcaption className="story-section__caption">
-                        Ajay Katyal · Founder and Chief Enabler
-                    </figcaption>
-                </figure>
                 <div data-reveal-children>
                     <p className="eyebrow story-section__eyebrow">Our founder</p>
                     <h2 className="display-heading story-section__title">
