@@ -198,7 +198,9 @@ export default function FlipCard({
         if (!g.moved) {
             const selectedText = window.getSelection()?.toString().trim();
             const selectionChanged = Boolean(selectedText && selectedText !== g.selection.trim());
-            if (!cancelled && flipOnClick && !selectionChanged) flip(false);
+            const hoverAlreadyFlipped =
+                flipOnHover && e.pointerType !== "touch" && rootRef.current?.matches(":hover");
+            if (!cancelled && flipOnClick && !selectionChanged && !hoverAlreadyFlipped) flip(false);
             else settle(target.current, 0, false);
             return;
         }
