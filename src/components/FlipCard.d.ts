@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type FlipCardProps = {
     front?: ReactNode;
@@ -30,6 +30,7 @@ export type FlipCardProps = {
     disabled?: boolean;
     ariaLabel?: string;
     className?: string;
+    style?: CSSProperties;
 };
 
 export default function FlipCard(props: FlipCardProps): ReactNode;

@@ -6,12 +6,26 @@ import { Icon } from "../icons";
 
 type ProductCard = (typeof products)[number]["cards"][number];
 
-function PortfolioFlipCard({ card, index }: { card: ProductCard; index: number }) {
+function PortfolioFlipCard({
+    card,
+    index,
+    expandOnHover,
+}: {
+    card: ProductCard;
+    index: number;
+    expandOnHover: boolean;
+}) {
     const number = String(index + 1).padStart(2, "0");
+    const charactersPerLine = index < 3 ? 40 : 32;
+    const expandedLines = card.items.reduce(
+        (total, item) => total + Math.max(1, Math.ceil(item.length / charactersPerLine)),
+        0,
+    );
+    const expandedHeight = Math.max(220, 56 + expandedLines * 24);
 
     return (
         <FlipCard
-            className="product-carousel__flip-card"
+            className={`product-carousel__flip-card${expandOnHover ? " product-carousel__flip-card--expand-on-hover" : ""}`}
             ariaLabel={`Flip card: ${card.title}`}
             flipOnClick={false}
             flipOnHover
@@ -20,6 +34,7 @@ function PortfolioFlipCard({ card, index }: { card: ProductCard; index: number }
             draggable={false}
             width={index < 3 ? 420 : 320}
             height={index < 3 ? 220 : 180}
+            style={{ "--fc-expanded-height": `${expandedHeight}px` } as CSSProperties}
             radius={12}
             background="#faf7ef"
             color="#661917"
@@ -133,6 +148,7 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                                             key={card.title}
                                             card={card}
                                             index={index}
+                                            expandOnHover={active === 1}
                                         />
                                     ))}
                                 </div>
@@ -142,6 +158,7 @@ export function ProductPortfolio({ onInquiry }: ProductPortfolioProps) {
                                             key={card.title}
                                             card={card}
                                             index={index + 3}
+                                            expandOnHover={active === 1}
                                         />
                                     ))}
                                 </div>

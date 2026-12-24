@@ -49,6 +49,7 @@ export default function FlipCard({
     disabled = false,
     ariaLabel = "Flip card",
     className = "",
+    style = {},
 }) {
     const reduce = useReducedMotion();
     const controlled = flipped !== undefined;
@@ -268,6 +269,7 @@ export default function FlipCard({
                 "--fc-shadow": shadowColor,
                 "--fc-shadow-o": shadowOpacity,
                 "--fc-glare": glareOpacity,
+                ...style,
             }}
         >
             {shadow ? (
