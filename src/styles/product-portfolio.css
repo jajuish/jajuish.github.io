@@ -434,6 +434,100 @@
     background: #82302a;
 }
 
+.product-carousel__scroll-shell {
+    width: 100%;
+    overflow: hidden;
+}
+
+.product-carousel__scroll-row {
+    display: flex;
+    gap: clamp(12px, 1.5vw, 20px);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 8px 4px 18px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #cb9281 transparent;
+    scrollbar-width: thin;
+}
+
+.product-carousel__portfolio-card {
+    position: relative;
+    display: flex;
+    width: clamp(260px, 30vw, 390px);
+    min-width: clamp(260px, 30vw, 390px);
+    height: clamp(190px, 21vw, 270px);
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: 12px;
+    padding: 22px;
+    background-image: var(--portfolio-card-image);
+    background-position: center;
+    background-size: cover;
+    color: var(--color-paper);
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: transform 220ms ease;
+}
+
+.product-carousel__portfolio-card:hover,
+.product-carousel__portfolio-card:focus-visible {
+    transform: translateY(-4px);
+}
+
+.product-carousel__portfolio-card h3 {
+    max-width: 14ch;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(21px, 2.2vw, 30px);
+    font-weight: 500;
+    line-height: 1.12;
+    text-shadow: 0 2px 8px rgb(40 17 12 / 72%);
+}
+
+.product-carousel__card-index {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    color: var(--color-ochre);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.product-carousel__portfolio-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--color-ochre);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.product-carousel__view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-ochre);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.product-carousel__view-all-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.portfolio-section__catalogue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
 @keyframes portfolio-slide-next {
     from {
         opacity: 0.55;

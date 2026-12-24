@@ -5,9 +5,10 @@ import { Brand } from "./Brand";
 
 type HeaderProps = {
     onInquiry: () => void;
+    homePath?: string;
 };
 
-export function Header({ onInquiry }: HeaderProps) {
+export function Header({ onInquiry, homePath = "" }: HeaderProps) {
     const [menuOpen, setMenuOpen] = useState(false);
     const openInquiry = () => {
         setMenuOpen(false);
@@ -17,10 +18,10 @@ export function Header({ onInquiry }: HeaderProps) {
     return (
         <header className="site-header">
             <div className="container site-header__inner">
-                <Brand />
+                <Brand href={homePath ? `${homePath}#top` : "#top"} />
                 <nav aria-label="Main navigation" className="site-header__desktop-nav">
                     {links.map((link) => (
-                        <a key={link.href} href={link.href} className="site-header__link">
+                        <a key={link.href} href={`${homePath}${link.href}`} className="site-header__link">
                             {link.label}
                         </a>
                     ))}
@@ -47,7 +48,7 @@ export function Header({ onInquiry }: HeaderProps) {
                     {links.map((link) => (
                         <a
                             key={link.href}
-                            href={link.href}
+                            href={`${homePath}${link.href}`}
                             onClick={() => setMenuOpen(false)}
                             className="site-header__mobile-link"
                         >

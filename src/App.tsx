@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Footer, Header, Inquiry, Modal } from "./components";
 import { brand } from "./constants";
-import { HeroSection, ProductPortfolio, StorySection, WholesaleSection } from "./sections";
+import { HeroSection, ProductPortfolio, ProductsPage, StorySection, WholesaleSection } from "./sections";
 
 export default function App() {
     const [inquiry, setInquiry] = useState<string | null>(null);
+    const isProductsPage = window.location.pathname.replace(/\/$/, "") === "/products";
     const pageRef = useRef<HTMLDivElement>(null);
     const showInquiry = (product = "") => setInquiry(product);
 
@@ -28,14 +29,18 @@ export default function App() {
 
     return (
         <div id="top" ref={pageRef} className="app-shell">
-            <title>{brand} | Authentic Indian Food for Global Markets</title>
-            <Header onInquiry={() => showInquiry()} />
-            <main>
-                <HeroSection />
-                <ProductPortfolio onInquiry={showInquiry} />
-                <StorySection />
-                <WholesaleSection onInquiry={() => showInquiry()} />
-            </main>
+            <title>{isProductsPage ? `${brand} | Products` : `${brand} | Authentic Indian Food for Global Markets`}</title>
+            <Header onInquiry={() => showInquiry()} homePath={isProductsPage ? "/" : ""} />
+            {isProductsPage ? (
+                <ProductsPage />
+            ) : (
+                <main>
+                    <HeroSection />
+                    <ProductPortfolio onInquiry={showInquiry} />
+                    <StorySection />
+                    <WholesaleSection onInquiry={() => showInquiry()} />
+                </main>
+            )}
             <Footer />
             {inquiry !== null && (
                 <Modal onClose={() => setInquiry(null)}>
